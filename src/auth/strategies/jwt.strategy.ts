@@ -1,16 +1,9 @@
 import { Injectable } from '@nestjs/common'; 
-
 import { PassportStrategy } from '@nestjs/passport'; 
-
 import { ExtractJwt, Strategy } from 'passport-jwt'; 
-
 import { ConfigService } from '@nestjs/config'; 
 
- 
-
-type JwtPayload = { sub: string; email: string }; 
-
- 
+type JwtPayload = { sub: string; email: string; role: string };
 
 @Injectable() 
 
@@ -24,7 +17,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
 
             ignoreExpiration: false, 
 
-            secretOrKey: config.get<string>('JWT_SECRET') || '', 
+            secretOrKey: config.get<string>('JWT_ACCESS_SECRET') || '', 
 
         }); 
 
@@ -34,7 +27,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
 
     validate(payload: JwtPayload) { 
 
-        return { userId: payload.sub, email: payload.email }; 
+        return { userId: payload.sub, email: payload.email,role: payload.role  }; 
 
     } 
 
